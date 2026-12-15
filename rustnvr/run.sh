@@ -1,6 +1,6 @@
 #!/bin/sh
 # Start of the Home Assistant app: options of /data/options.json, the first
-# configuration, the broker of Home Assistant, then RustNVR as uid 1000.
+# configuration, the broker of Home Assistant, then RustNVR as root.
 set -eu
 
 say() { echo "[rustnvr-haos] $*"; }
@@ -109,5 +109,9 @@ fi
 
 RUSTNVR_WEB_PASSWORD=${password}
 export RUSTNVR_WEB_PASSWORD
-exec setpriv --reuid=rustnvr --regid=rustnvr --init-groups \
-    rustnvr-entrypoint run -c /config/config.toml
+# As root, like most apps: Home Assistant mounts the network shares added in
+# Settings → System → Storage (/media/<name>, /share/<name>) for root only
+# (owner root, mode 0755, no option to change it), so the rustnvr account
+# (uid 1000) of the Docker image could not record there, whatever the rights
+# on the NAS. The container stays isolated by the Supervisor.
+exec rustnvr-entrypoint run -c /config/config.toml

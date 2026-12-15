@@ -1,5 +1,5 @@
 name: RustNVR
-version: "2026.12.01"
+version: "2026.12.02"
 # Shown as experimental in the app store: the first public version (beta).
 stage: experimental
 slug: rustnvr

@@ -65,7 +65,17 @@ la découverte MQTT.
 - Onglet **Réseau** de l'app : le port **8080** ouvre aussi l'interface
   directement (`http://<home-assistant>:8080`, en HTTP, non chiffré), et
   le port **8554** la republication RTSP des caméras si elle est activée
-  dans RustNVR (Paramètres → Réseau).
+  dans RustNVR (Paramètres → Réseau). Ces champs sont cachés tant qu'ils
+  sont vides : menu ⋮ de la carte Réseau → « Afficher les ports
+  désactivés ».
+- Republication RTSP : dans RustNVR, l'adresse d'écoute est `0.0.0.0:8554`
+  (l'adresse IP de Home Assistant n'existe pas dans l'app). Tant que le
+  port n'est pas ouvert dans l'onglet Réseau, il ne mène pas à RustNVR,
+  même si RustNVR affiche « Active ». Chaque port a son propre numéro ; si
+  une autre app utilise déjà le 8554 (Frigate, par exemple), Home Assistant
+  refuse de démarrer l'app (« port 8554 is already in use ») : un autre
+  numéro libre (8555…) convient, et c'est lui qui va dans l'adresse
+  (`rtsp://<home-assistant>:8555/<identifiant technique de la caméra>`).
 - La découverte ONVIF (multicast) ne passe pas depuis l'app : si une caméra
   n'apparaît pas dans « Rechercher sur le réseau », donnez son adresse à la
   main.

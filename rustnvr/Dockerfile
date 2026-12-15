@@ -1,7 +1,7 @@
 # The Docker image of RustNVR of the same version, with the start script of
 # the app on top (nothing is compiled on the Home Assistant machine). Set
 # here: the Supervisor warns that build.yaml is deprecated.
-ARG BUILD_FROM=ghcr.io/guiyomee/rustnvr:2026.12.01
+ARG BUILD_FROM=ghcr.io/guiyomee/rustnvr:2026.12.02
 FROM ${BUILD_FROM}
 
 # The start script reads the options of the app (jq) and the broker of Home
