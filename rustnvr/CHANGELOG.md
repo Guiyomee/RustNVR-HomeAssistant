@@ -3,6 +3,18 @@
 La version de l'app suit celle de RustNVR (voir le
 [CHANGELOG de RustNVR](https://github.com/Guiyomee/RustNVR/blob/main/CHANGELOG.md)).
 
+## 2026.12.03
+
+- RustNVR 2026.12.03 : notifications au choix (vidéo seule, texte propre,
+  langue de RustNVR), modèle de vision en test (phrase et second avis sur
+  les personnes), voitures garées sans événement, moins de fausses alertes,
+  compteurs d'objets par type et par zone dans Home Assistant, parole par
+  la caméra, détections ONVIF de la caméra, interface en danois et de
+  nombreuses corrections (voir son CHANGELOG).
+- Sécurité : trois correctifs (jetons d'API tenus à l'écart des sauvegardes,
+  retour à une version plus ancienne refusé, connexions coupées à la
+  déconnexion). Merci à boscorelly pour les signalements.
+
 ## 2026.12.02
 
 - RustNVR 2026.12.02 : serveur MCP pour les assistants IA, clips vidéo des
